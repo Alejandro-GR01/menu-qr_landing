@@ -8,3 +8,8 @@ dist/
 .playwright-mcp/
 /PRD-LANDING.md
 /page-structure.md
+
+# Environment variables
+.env
+.env.*
+!.env.example

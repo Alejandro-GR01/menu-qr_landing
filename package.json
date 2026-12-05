@@ -11,6 +11,7 @@
     "deploy": "pnpm build && cp dist/index.html dist/404.html && gh-pages -d dist"
   },
   "dependencies": {
+    "@emailjs/browser": "^5.0.3",
     "@fontsource-variable/geist": "^5.2.9",
     "@tailwindcss/vite": "^4.3.1",
     "lucide-react": "^1.18.0",

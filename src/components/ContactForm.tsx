@@ -1,6 +1,7 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
-import { Send } from 'lucide-react'
+import { Loader2, Send } from 'lucide-react'
+import emailjs, { EmailJSResponseStatus } from '@emailjs/browser'
 import { CONTACT_FORM_ID } from '@/components/ContactButton'
 
 const DEVELOPER_EMAIL = 'alejandrogr01dev@gmail.com'
@@ -12,46 +13,188 @@ const CONSULTA_TYPES = [
   'Otra consulta',
 ] as const
 
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+const MIN_FILL_MS = 3000
+const COOLDOWN_MS = 60_000
+const COOLDOWN_KEY = 'contact-form-last-submit-at'
+
+const MAX = {
+  nombre: 80,
+  email: 120,
+  negocio: 120,
+  ciudad: 80,
+  mensaje: 1500,
+} as const
+
 const inputClasses =
   'w-full bg-bg-primary border border-border rounded-xl px-4 py-3 text-text-primary placeholder:text-text-secondary/70 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/40 transition-colors'
 
 const labelClasses = 'block text-sm font-medium text-text-primary mb-2'
 
+type FormStatus = 'idle' | 'sending' | 'success' | 'error'
+
+type FieldErrors = {
+  nombre?: string
+  email?: string
+  negocio?: string
+  mensaje?: string
+}
+
+function normalize(value: string): string {
+  return value.replace(/\s+/g, ' ').trim()
+}
+
+function getCooldownRemaining(): number {
+  try {
+    const last = Number(localStorage.getItem(COOLDOWN_KEY) || '0')
+    if (!last) return 0
+    return Math.max(0, COOLDOWN_MS - (Date.now() - last))
+  } catch {
+    return 0
+  }
+}
+
+function markSubmitted(): void {
+  try {
+    localStorage.setItem(COOLDOWN_KEY, String(Date.now()))
+  } catch {
+    // Ignore storage errors (private mode / blocked storage).
+  }
+}
+
 export function ContactForm() {
   const [nombre, setNombre] = useState('')
+  const [email, setEmail] = useState('')
   const [negocio, setNegocio] = useState('')
   const [ciudad, setCiudad] = useState('')
   const [tipo, setTipo] = useState<string>(CONSULTA_TYPES[0])
   const [mensaje, setMensaje] = useState('')
+  const [website, setWebsite] = useState('') // honeypot
+  const [status, setStatus] = useState<FormStatus>('idle')
+  const [feedback, setFeedback] = useState('')
+  const [errors, setErrors] = useState<FieldErrors>({})
+  const mountedAtRef = useRef<number>(0)
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  useEffect(() => {
+    mountedAtRef.current = Date.now()
+  }, [])
+
+  const validate = (): FieldErrors => {
+    const next: FieldErrors = {}
+    const nombreValue = normalize(nombre)
+    const emailValue = normalize(email)
+    const negocioValue = normalize(negocio)
+    const mensajeValue = mensaje.trim()
+
+    if (!nombreValue) next.nombre = 'El nombre es obligatorio.'
+    if (!emailValue) next.email = 'El correo es obligatorio.'
+    else if (!EMAIL_PATTERN.test(emailValue))
+      next.email = 'Ingresa un correo válido.'
+    if (!negocioValue) next.negocio = 'El nombre del negocio es obligatorio.'
+    if (!mensajeValue) next.mensaje = 'El mensaje es obligatorio.'
+    return next
+  }
+
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
+    setFeedback('')
 
-    const subject = negocio.trim()
-      ? `Solicitud Menu QR — ${negocio.trim()}`
-      : 'Solicitud Menu QR'
+    // Honeypot: bots suelen completar campos ocultos.
+    if (website.trim()) {
+      setStatus('success')
+      setFeedback('Solicitud enviada. Te responderé lo antes posible.')
+      return
+    }
 
-    const origen = [negocio.trim(), ciudad.trim() ? `(${ciudad.trim()})` : '']
-      .filter(Boolean)
-      .join(' ')
+    // Anti-bot mínimo: envíos instantáneos no son humanos.
+    if (Date.now() - mountedAtRef.current < MIN_FILL_MS) {
+      setStatus('error')
+      setFeedback('Revisa el formulario e inténtalo de nuevo en unos segundos.')
+      return
+    }
 
-    const primeraLinea = origen
-      ? `Hola Alejandro, soy ${nombre.trim()}, de ${origen}.`
-      : `Hola Alejandro, soy ${nombre.trim()}.`
+    const remaining = getCooldownRemaining()
+    if (remaining > 0) {
+      const seconds = Math.ceil(remaining / 1000)
+      setStatus('error')
+      setFeedback(`Espera ${seconds} segundos antes de enviar otra solicitud.`)
+      return
+    }
 
-    const body = [
-      primeraLinea,
-      '',
-      mensaje.trim(),
-      '',
-      `Tipo de consulta: ${tipo}`,
-    ].join('\n')
+    const nextErrors = validate()
+    setErrors(nextErrors)
+    if (Object.keys(nextErrors).length > 0) return
 
-    const mailto = `mailto:${DEVELOPER_EMAIL}?subject=${encodeURIComponent(
-      subject,
-    )}&body=${encodeURIComponent(body)}`
+    const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID
+    const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID
+    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY
 
-    window.location.href = mailto
+    if (!serviceId || !templateId || !publicKey) {
+      setStatus('error')
+      setFeedback(
+        'El formulario no está configurado en este momento. Escribe directo al correo de contacto.',
+      )
+      console.error(
+        'EmailJS config missing: VITE_EMAILJS_SERVICE_ID, VITE_EMAILJS_TEMPLATE_ID, VITE_EMAILJS_PUBLIC_KEY',
+      )
+      return
+    }
+
+    const nombreValue = normalize(nombre)
+    const emailValue = normalize(email)
+    const negocioValue = normalize(negocio)
+    const ciudadValue = normalize(ciudad)
+    const mensajeValue = mensaje.trim()
+
+    setStatus('sending')
+
+    try {
+      await emailjs.send(
+        serviceId,
+        templateId,
+        {
+          name: nombreValue,
+          email: emailValue,
+          business: negocioValue,
+          city: ciudadValue || 'No indicada',
+          type: tipo,
+          message: mensajeValue,
+          time: new Date().toLocaleString(),
+        },
+        {
+          publicKey,
+          blockHeadless: true,
+          limitRate: {
+            throttle: COOLDOWN_MS,
+          },
+        },
+      )
+
+      markSubmitted()
+      setStatus('success')
+      setFeedback('Solicitud enviada. Te responderé lo antes posible.')
+      setNombre('')
+      setEmail('')
+      setNegocio('')
+      setCiudad('')
+      setTipo(CONSULTA_TYPES[0])
+      setMensaje('')
+      setWebsite('')
+      setErrors({})
+    } catch (error) {
+      if (error instanceof EmailJSResponseStatus && error.status === 429) {
+        markSubmitted()
+        setStatus('error')
+        setFeedback('Has enviado varias solicitudes muy rápido. Espera un minuto e inténtalo de nuevo.')
+        return
+      }
+
+      console.error('EmailJS send error:', error)
+      setStatus('error')
+      setFeedback(
+        'No se pudo enviar la solicitud. Intenta de nuevo o escribe directo al correo de contacto.',
+      )
+    }
   }
 
   return (
@@ -69,15 +212,30 @@ export function ContactForm() {
             Envías tu <span className="text-primary">solicitud</span>
           </h2>
           <p className="mt-4 text-text-secondary text-lg">
-            Cuentas sobre tu negocio: te llega el mail armado con todo, solo lo
-            envías y coordinamos la entrega del instalador.
+            Cuentas sobre tu negocio y te respondo para coordinar la entrega del
+            instalador.
           </p>
         </div>
 
         <form
           onSubmit={handleSubmit}
+          noValidate
           className="bg-bg-surface border border-border rounded-2xl p-6 md:p-10"
         >
+          {/* Honeypot anti-spam: oculto para humanos, atractivo para bots */}
+          <div className="absolute left-[-10000px] top-auto h-px w-px overflow-hidden" aria-hidden="true">
+            <label htmlFor="contact-website">Sitio web</label>
+            <input
+              id="contact-website"
+              name="website"
+              type="text"
+              tabIndex={-1}
+              autoComplete="off"
+              value={website}
+              onChange={(e) => setWebsite(e.target.value)}
+            />
+          </div>
+
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             <div>
               <label htmlFor="contact-nombre" className={labelClasses}>
@@ -89,11 +247,48 @@ export function ContactForm() {
                 type="text"
                 required
                 aria-required="true"
+                aria-invalid={!!errors.nombre}
+                aria-describedby={errors.nombre ? 'contact-nombre-error' : undefined}
                 value={nombre}
                 onChange={(e) => setNombre(e.target.value)}
                 placeholder="Tu nombre y apellido"
                 className={inputClasses}
+                autoComplete="name"
+                maxLength={MAX.nombre}
               />
+              {errors.nombre && (
+                <p id="contact-nombre-error" role="alert" className="mt-2 text-sm text-red-400">
+                  {errors.nombre}
+                </p>
+              )}
+            </div>
+
+            <div>
+              <label htmlFor="contact-email" className={labelClasses}>
+                Correo electrónico
+              </label>
+              <input
+                id="contact-email"
+                name="email"
+                type="email"
+                required
+                aria-required="true"
+                aria-invalid={!!errors.email}
+                aria-describedby={errors.email ? 'contact-email-error' : undefined}
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="tu@correo.com"
+                className={inputClasses}
+                autoComplete="email"
+                inputMode="email"
+                maxLength={MAX.email}
+                spellCheck={false}
+              />
+              {errors.email && (
+                <p id="contact-email-error" role="alert" className="mt-2 text-sm text-red-400">
+                  {errors.email}
+                </p>
+              )}
             </div>
 
             <div>
@@ -106,11 +301,20 @@ export function ContactForm() {
                 type="text"
                 required
                 aria-required="true"
+                aria-invalid={!!errors.negocio}
+                aria-describedby={errors.negocio ? 'contact-negocio-error' : undefined}
                 value={negocio}
                 onChange={(e) => setNegocio(e.target.value)}
                 placeholder="Ej: Bar La Esquina"
                 className={inputClasses}
+                autoComplete="organization"
+                maxLength={MAX.negocio}
               />
+              {errors.negocio && (
+                <p id="contact-negocio-error" role="alert" className="mt-2 text-sm text-red-400">
+                  {errors.negocio}
+                </p>
+              )}
             </div>
 
             <div>
@@ -126,10 +330,12 @@ export function ContactForm() {
                 onChange={(e) => setCiudad(e.target.value)}
                 placeholder="Ej: Buenos Aires, Argentina"
                 className={inputClasses}
+                autoComplete="address-level2"
+                maxLength={MAX.ciudad}
               />
             </div>
 
-            <div>
+            <div className="md:col-span-2">
               <label htmlFor="contact-tipo" className={labelClasses}>
                 ¿Qué te interesa?
               </label>
@@ -158,21 +364,53 @@ export function ContactForm() {
                 rows={5}
                 required
                 aria-required="true"
+                aria-invalid={!!errors.mensaje}
+                aria-describedby={errors.mensaje ? 'contact-mensaje-error' : undefined}
                 value={mensaje}
                 onChange={(e) => setMensaje(e.target.value)}
                 placeholder="Ej: Tengo un bar con 12 mesas y quiero menú digital. ¿Cómo funciona y cuánto tarda la instalación?"
                 className={`${inputClasses} resize-y`}
+                maxLength={MAX.mensaje}
               />
+              {errors.mensaje && (
+                <p id="contact-mensaje-error" role="alert" className="mt-2 text-sm text-red-400">
+                  {errors.mensaje}
+                </p>
+              )}
             </div>
           </div>
+
+          {feedback && (
+            <p
+              role="status"
+              aria-live="polite"
+              className={`mt-6 text-sm rounded-xl px-4 py-3 border ${
+                status === 'success'
+                  ? 'text-green-400 border-green-400/30 bg-green-400/10'
+                  : 'text-red-400 border-red-400/30 bg-red-400/10'
+              }`}
+            >
+              {feedback}
+            </p>
+          )}
 
           <div className="mt-8 flex flex-col sm:flex-row items-center gap-4">
             <button
               type="submit"
-              className="inline-flex w-full sm:w-auto items-center justify-center gap-2 font-semibold rounded-xl bg-primary-solid text-white hover:bg-primary-solid-hover transition-all duration-200 hover:scale-105 active:scale-95 px-8 py-4 text-base"
+              disabled={status === 'sending'}
+              className="inline-flex w-full sm:w-auto items-center justify-center gap-2 font-semibold rounded-xl bg-primary-solid text-white hover:bg-primary-solid-hover transition-all duration-200 hover:scale-105 active:scale-95 disabled:opacity-70 disabled:cursor-not-allowed disabled:hover:scale-100 px-8 py-4 text-base"
             >
-              <Send className="w-5 h-5" aria-hidden="true" />
-              Enviar solicitud
+              {status === 'sending' ? (
+                <>
+                  <Loader2 className="w-5 h-5 animate-spin" aria-hidden="true" />
+                  Enviando...
+                </>
+              ) : (
+                <>
+                  <Send className="w-5 h-5" aria-hidden="true" />
+                  Enviar solicitud
+                </>
+              )}
             </button>
           </div>
 

@@ -53,6 +53,29 @@ pnpm preview    # Preview del build
 pnpm lint       # ESLint
 ```
 
+## Variables de entorno (formulario de contacto)
+
+El formulario usa [EmailJS](https://www.emailjs.com/) para enviar solicitudes sin backend.
+
+1. Crea una cuenta en EmailJS y configura un **servicio** y una **plantilla**.
+2. En la plantilla define el correo de destino `alejandrogr01dev@gmail.com` y estas variables:
+   - `{{name}}`, `{{email}}`, `{{business}}`, `{{city}}`, `{{type}}`, `{{message}}`, `{{time}}`
+3. Copia el archivo de ejemplo y completa tus claves:
+
+```bash
+cp .env.example .env
+```
+
+4. Abre `.env` y completa los valores:
+
+```env
+VITE_EMAILJS_SERVICE_ID=tu_service_id
+VITE_EMAILJS_TEMPLATE_ID=tu_template_id
+VITE_EMAILJS_PUBLIC_KEY=tu_public_key
+```
+
+> `.env` está ignorado por git. No subas tus claves al repositorio.
+
 ## Deploy (manual)
 
 ```bash
