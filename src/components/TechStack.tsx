@@ -14,9 +14,9 @@ const TECH: TechBadge[] = [
 export function TechStack() {
   return (
     <section className="py-24 px-4 bg-bg-surface/50">
-      <div className="max-w-4xl mx-auto reveal-section">
+      <div className="max-w-4xl mx-auto" data-reveal="section">
         {/* Section header */}
-        <div className="text-center mb-12">
+        <div className="text-center mb-12" data-reveal-intro>
           <h2 className="text-3xl sm:text-4xl font-bold text-text-primary">
             Tecnologías que <span className="text-primary">la potencian</span>
           </h2>
@@ -31,6 +31,7 @@ export function TechStack() {
             <div
               key={tech.name}
               className="group relative px-4 py-2.5 rounded-xl border border-border bg-bg-surface hover:border-primary/30 transition-all duration-200"
+              data-reveal-item
             >
               <span className="text-text-primary text-sm font-medium">
                 {tech.name}

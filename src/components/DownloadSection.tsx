@@ -6,9 +6,9 @@ export function DownloadSection() {
   const baseUrl = import.meta.env.BASE_URL;
   return (
     <section id="contact" className="py-24 px-4">
-      <div className="max-w-5xl mx-auto reveal-section">
+      <div className="max-w-5xl mx-auto" data-reveal="section">
         {/* Section header */}
-        <div className="text-center mb-12">
+        <div className="text-center mb-12" data-reveal-intro>
           <h2 className="text-3xl sm:text-4xl font-bold text-text-primary">
             Administra desde{" "}
             <span className="text-primary">cualquier dispositivo</span>
@@ -22,7 +22,7 @@ export function DownloadSection() {
         {/* Admin devices */}
         <div className="grid grid-rows-5 md:grid-cols-5 md:grid-rows-1  items-center justify-center gap-8 md:gap-6 lg:gap-10 mb-16">
           {/* Laptop — admin desktop */}
-          <div className="row-span-2 md:row-span-1 md:col-span-2 w-full mx-auto max-w-xs sm:max-w-sm md:max-w-md lg:max-w-lg">
+          <div className="row-span-2 md:row-span-1 md:col-span-2 w-full mx-auto max-w-xs sm:max-w-sm md:max-w-md lg:max-w-lg" data-reveal-item>
             <LaptopFrame
               src={`${baseUrl}views/admin-dashboard-desktop.png`}
               alt="Dashboard del panel de administración en PC"
@@ -36,7 +36,7 @@ export function DownloadSection() {
           </div>
 
           {/* QR connector */}
-          <div className="flex flex-col items-center gap-2 shrink-0">
+          <div className="flex flex-col items-center gap-2 shrink-0" data-reveal-item="fade">
             <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-primary/10 border border-primary/30 flex items-center justify-center">
               <QrCode className="w-6 h-6 sm:w-7 sm:h-7 text-primary" />
             </div>
@@ -48,7 +48,7 @@ export function DownloadSection() {
           </div>
 
           {/* Mobile — admin mobile */}
-          <div className=" mx-auto row-span-2 md:row-span-1 md:col-span-2 w-full max-w-[90px] sm:max-w-[120px] md:max-w-[150px] ">
+          <div className=" mx-auto row-span-2 md:row-span-1 md:col-span-2 w-full max-w-[90px] sm:max-w-[120px] md:max-w-[150px] " data-reveal-item>
             <MobileFrame
               src={`${baseUrl}views/admin-dashboard-mobile.png`}
               alt="Dashboard del panel de administración en celular"
@@ -63,7 +63,7 @@ export function DownloadSection() {
         </div>
 
         {/* CTA */}
-        <div className="text-center">
+        <div className="text-center" data-reveal-item>
           <p className="text-text-secondary text-sm sm:text-base mb-6 max-w-md mx-auto">
             ¿Listo para digitalizar tu menú? Pides la app y te envío todos los
             detalles.

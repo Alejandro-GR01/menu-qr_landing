@@ -1,9 +1,9 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://github.com/Alejandro-GR01/menu-qr_landing/blob/main/public/icon.png">
-  <img alt="Menu QR" src="https://github.com/Alejandro-GR01/menu-qr_landing/blob/main/public/icon.png" width="64" height="64">
+  <img alt="Menú QR" src="https://github.com/Alejandro-GR01/menu-qr_landing/blob/main/public/icon.png" width="64" height="64">
 </picture>
 
-# Menu QR — Landing Page
+# Menú QR — Landing Page
 
 [![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)](https://react.dev)
 [![TypeScript](https://img.shields.io/badge/TypeScript-6.0-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
@@ -12,7 +12,7 @@
 [![React Router](https://img.shields.io/badge/Router-7-CA4245?logo=reactrouter&logoColor=white)](https://reactrouter.com)
 [![GitHub Pages](https://img.shields.io/badge/Deploy-GitHub_Pages-222222?logo=githubpages&logoColor=white)](https://pages.github.com)
 
-Landing page promocional de **Menu QR** — una app de escritorio que convierte cualquier PC en un servidor local de menú digital con QR. Sin internet, sin mensualidades, sin complicaciones.
+Landing page promocional de **Menú QR** — una app de escritorio que convierte cualquier PC en un servidor local de menú digital con QR. Sin internet, sin mensualidades, sin complicaciones.
 
 ➡️ **Landing en vivo:** [Alejandro-GR01.github.io/menu-qr_landing](https://Alejandro-GR01.github.io/menu-qr_landing)
 
@@ -88,7 +88,7 @@ No hay workflow automático: el deploy corre localmente y publica la branch `gh-
 
 ## Vistas reales de la app
 
-Las **18 vistas** de Menu QR (desktop + mobile) están en `public/views/` como pares **PNG + AVIF**, capturadas con Playwright desde la app en desarrollo:
+Las **18 vistas** de Menú QR (desktop + mobile) están en `public/views/` como pares **PNG + AVIF**, capturadas con Playwright desde la app en desarrollo:
 
 | Vista | Desktop | Mobile |
 |-------|---------|--------|

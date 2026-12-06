@@ -4,18 +4,27 @@ interface AmbientGlowProps {
    * 'top' — glow anclado arriba (headers compactos de rutas interiores).
    */
   align?: 'center' | 'top'
+  /**
+   * Clases para controlar tamaño/posición del contenedor.
+   * Default top: cubre hero y llega hasta la zona media de la sección siguiente.
+   */
+  className?: string
 }
+
+const DEFAULT_TOP_CLASS = 'inset-x-0 top-0 h-[620px] sm:h-[660px] md:h-[680px]'
 
 /**
  * Capas de fondo ambiental reutilizables:
  * glow primario naranja + glow dorado + grilla de puntos.
  * Extraído del Hero para dar consistencia a todos los headers de rutas.
  */
-export function AmbientGlow({ align = 'center' }: AmbientGlowProps) {
+export function AmbientGlow({ align = 'center', className }: AmbientGlowProps) {
+  const positionClass = className ?? (align === 'top' ? DEFAULT_TOP_CLASS : 'inset-0')
+
   return (
     <div
       aria-hidden="true"
-      className={`absolute inset-0 flex justify-center pointer-events-none overflow-hidden ${
+      className={`absolute flex justify-center pointer-events-none overflow-hidden ${positionClass} ${
         align === 'top' ? 'items-start' : 'items-center'
       }`}
     >

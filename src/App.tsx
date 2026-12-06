@@ -8,10 +8,10 @@ import { FeaturesPage } from '@/pages/FeaturesPage'
 import { ContactPage } from '@/pages/ContactPage'
 import { NotFoundPage } from '@/pages/NotFoundPage'
 import { QrLoadingOverlay } from '@/components/QrLoadingOverlay'
-import { useScrollReveal } from '@/hooks/useScrollReveal'
+import { useGsapReveal } from '@/hooks/useGsapReveal'
 
 function SiteLayout({ ready }: { ready: boolean }) {
-  useScrollReveal(ready)
+  useGsapReveal(ready)
   return (
     <>
       <Navbar />
@@ -24,17 +24,26 @@ function SiteLayout({ ready }: { ready: boolean }) {
 }
 
 function App() {
-  const [introDone, setIntroDone] = useState(false)
+  const [contentReady, setContentReady] = useState(false)
+  const [overlayMounted, setOverlayMounted] = useState(true)
 
   return (
     <div
-      className={`min-h-screen bg-bg-primary font-sans ${introDone ? 'app-ready' : 'app-loading'}`}
-      data-loading-ready={introDone ? 'true' : 'false'}
+      className={`min-h-screen bg-bg-primary font-sans ${contentReady ? 'app-ready' : 'app-loading'}`}
+      data-loading-ready={contentReady ? 'true' : 'false'}
     >
-      {!introDone && <QrLoadingOverlay onDone={() => setIntroDone(true)} />}
+      {overlayMounted && (
+        <QrLoadingOverlay
+          onReady={() => setContentReady(true)}
+          onDone={() => {
+            setContentReady(true)
+            setOverlayMounted(false)
+          }}
+        />
+      )}
       <ScrollToTop />
       <Routes>
-        <Route element={<SiteLayout ready={introDone} />}>
+        <Route element={<SiteLayout ready={contentReady} />}>
           <Route path="/" element={<HomePage />} />
           <Route path="/funcionalidades" element={<FeaturesPage />} />
           <Route path="/contacto" element={<ContactPage />} />

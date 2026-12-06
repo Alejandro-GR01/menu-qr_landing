@@ -124,10 +124,11 @@ function prefersReducedMotion(): boolean {
 }
 
 interface QrLoadingOverlayProps {
+  onReady?: () => void;
   onDone?: () => void;
 }
 
-export function QrLoadingOverlay({ onDone }: QrLoadingOverlayProps) {
+export function QrLoadingOverlay({ onReady, onDone }: QrLoadingOverlayProps) {
   const [phase, setPhase] = useState<Phase>(() =>
     prefersReducedMotion() ? "done" : "build",
   );
@@ -138,8 +139,14 @@ export function QrLoadingOverlay({ onDone }: QrLoadingOverlayProps) {
   const timersRef = useRef<number[]>([]);
   const doneRef = useRef(false);
   const notifiedRef = useRef(false);
+  const onReadyRef = useRef(onReady);
   const onDoneRef = useRef(onDone);
+  const readyNotifiedRef = useRef(false);
   const qrRectsRef = useRef<QrRect[]>([]);
+
+  useEffect(() => {
+    onReadyRef.current = onReady;
+  }, [onReady]);
 
   useEffect(() => {
     onDoneRef.current = onDone;
@@ -154,6 +161,10 @@ export function QrLoadingOverlay({ onDone }: QrLoadingOverlayProps) {
 
   useEffect(() => {
     if (phase !== "done") return;
+    if (!readyNotifiedRef.current) {
+      readyNotifiedRef.current = true;
+      onReadyRef.current?.();
+    }
     if (notifiedRef.current) return;
     notifiedRef.current = true;
     onDoneRef.current?.();
@@ -187,6 +198,10 @@ export function QrLoadingOverlay({ onDone }: QrLoadingOverlayProps) {
     const startRevealMask = () => {
       if (cancelled || doneRef.current) return;
       setPhase("reveal");
+      if (!readyNotifiedRef.current) {
+        readyNotifiedRef.current = true;
+        onReadyRef.current?.();
+      }
       const start = performance.now();
       const tick = (now: number) => {
         if (cancelled || doneRef.current) return;

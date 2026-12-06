@@ -158,7 +158,7 @@ function DesktopDevice({ x, y }: { x: number; y: number }) {
         rx="3"
         fill="url(#screenGrad)"
       />
-      {/* Screen content: Menu QR logo/text */}
+      {/* Screen content: Menú QR logo/text */}
       <text
         x="60"
         y="28"
@@ -168,7 +168,7 @@ function DesktopDevice({ x, y }: { x: number; y: number }) {
         fontWeight="bold"
         fontFamily="system-ui"
       >
-        Menu QR
+        Menú QR
       </text>
       <text
         x="60"
@@ -474,9 +474,9 @@ function ConnectionLegend({ x, y }: { x: number; y: number }) {
 export function Infrastructure() {
   return (
     <section className="py-24 px-4" id="infraestructura">
-      <div className="max-w-6xl mx-auto reveal-section">
+      <div className="max-w-6xl mx-auto" data-reveal="section">
         {/* Header */}
-        <div className="text-center mb-16">
+        <div className="text-center mb-16" data-reveal-intro>
           <h2 className="text-3xl sm:text-4xl font-bold text-text-primary">
             Así funciona en <span className="text-primary">tu local</span>
           </h2>
@@ -488,7 +488,7 @@ export function Infrastructure() {
         </div>
 
         {/* SVG Diagram */}
-        <div>
+        <div data-reveal-item>
           <div className="rounded-2xl border border-border bg-bg-surface p-4 sm:p-6 lg:p-8 overflow-hidden">
             <svg
               viewBox="0 0 720 480"
@@ -691,6 +691,7 @@ export function Infrastructure() {
               <div
                 key={card.title}
                 className="group p-5 rounded-2xl border border-border bg-bg-surface hover:border-primary/30 transition-all duration-200"
+                data-reveal-item
               >
                 <div className="p-2.5 rounded-xl bg-primary/10 text-primary-text w-fit mb-4 group-hover:bg-primary/15 transition-colors">
                   <Icon className="w-5 h-5" />

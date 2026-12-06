@@ -3,8 +3,8 @@ import { GET_STARTED_STEPS } from '@/data/views';
 export function GetStarted() {
   return (
     <section className="py-12 px-4">
-      <div className="max-w-6xl mx-auto reveal-section">
-        <div className="text-center mb-10">
+      <div className="max-w-6xl mx-auto" data-reveal="section">
+        <div className="text-center mb-10" data-reveal-intro>
           <h2 className="text-2xl sm:text-3xl font-bold text-text-primary">
             Arrancas en <span className="text-primary">5 pasos</span>
           </h2>
@@ -16,25 +16,21 @@ export function GetStarted() {
 
         {/* Lista numerada — horizontal en desktop, vertical en mobile */}
         <ol className="grid gap-4 md:grid-cols-5 relative">
-          {GET_STARTED_STEPS.map((step, i) => {
+          {GET_STARTED_STEPS.map((step) => {
             const Icon = step.icon;
             return (
               <li
-                key={i}
-                className="relative bg-bg-surface border border-border rounded-2xl p-5"
+                key={step.title}
+                className="relative bg-bg-surface border border-border rounded-2xl p-6 text-center"
+                data-reveal-item
               >
-                <div className="flex items-center gap-3 mb-3">
-                  <span className="w-7 h-7 shrink-0 rounded-full bg-primary-solid text-white text-sm font-bold flex items-center justify-center">
-                    {i + 1}
-                  </span>
-                  <div className="p-2 rounded-lg bg-primary/10 text-primary-text">
-                    <Icon className="w-5 h-5" />
-                  </div>
+                <div className="w-12 h-12 mx-auto mb-4 rounded-xl bg-primary/10 border border-primary/30 flex items-center justify-center text-primary-text">
+                  <Icon className="w-6 h-6" />
                 </div>
-                <h3 className="text-base font-semibold text-text-primary">
+                <h3 className="text-text-primary font-semibold mb-2">
                   {step.title}
                 </h3>
-                <p className="mt-1.5 text-sm text-text-secondary leading-relaxed">
+                <p className="text-text-secondary text-sm leading-relaxed">
                   {step.description}
                 </p>
               </li>

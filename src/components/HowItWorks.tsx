@@ -42,9 +42,9 @@ const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
 export function HowItWorks() {
   return (
     <section id="how-it-works" className="py-24 px-4 bg-bg-surface/50">
-      <div className="max-w-4xl mx-auto reveal-section">
+      <div className="max-w-4xl mx-auto" data-reveal="section">
         {/* Section header */}
-        <div className="text-center mb-16">
+        <div className="text-center mb-16" data-reveal-intro>
           <h2 className="text-3xl sm:text-4xl font-bold text-text-primary">
             Cómo <span className="text-primary">funciona</span>
           </h2>
@@ -65,6 +65,7 @@ export function HowItWorks() {
                 <div
                   key={step.number}
                   className="relative flex items-start gap-6 md:gap-8"
+                  data-reveal-item
                 >
                   {/* Number + icon */}
                   <div className="relative z-10 flex items-center justify-center w-16 h-16 shrink-0 rounded-2xl bg-bg-surface border-2 border-primary/30">

@@ -18,7 +18,7 @@ export function FAQ({ items }: FAQProps) {
       {items.map((item) => {
         const isOpen = openId === item.id
         return (
-          <div key={item.id}>
+          <div key={item.id} data-reveal-item>
             <button
               id={`faq-question-${item.id}`}
               onClick={() => toggle(item.id)}

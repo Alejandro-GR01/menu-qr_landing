@@ -47,11 +47,11 @@ const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
 export function Features() {
   return (
     <section id="features" className="py-24 px-4">
-      <div className="max-w-6xl mx-auto reveal-section">
+      <div className="max-w-6xl mx-auto" data-reveal="section">
         {/* Section header */}
-        <div className="text-center mb-16">
+        <div className="text-center mb-16" data-reveal-intro>
           <h2 className="text-3xl sm:text-4xl font-bold text-text-primary">
-            ¿Por qué <span className="text-primary">Menu QR</span>?
+            ¿Por qué <span className="text-primary">Menú QR</span>?
           </h2>
           <p className="mt-4 text-text-secondary text-lg max-w-xl mx-auto">
             Pensado para restaurantes que necesitan algo que simplemente funcione.
@@ -66,6 +66,7 @@ export function Features() {
               <div
                 key={feature.title}
                 className="group p-6 rounded-2xl border border-border bg-bg-surface hover:border-primary/30 hover:bg-[#222] transition-all duration-300"
+                data-reveal-item
               >
                 <div className="w-11 h-11 rounded-xl bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
                   {Icon && <Icon className="w-5 h-5 text-primary-text" />}

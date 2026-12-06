@@ -43,7 +43,7 @@ export function Navbar() {
                 loading="eager"
               />
               <span className="text-text-primary font-bold text-lg hidden sm:block">
-                Menu QR
+                Menú QR
               </span>
             </Link>
 

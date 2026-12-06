@@ -18,12 +18,12 @@ export function Footer() {
           <div className="flex flex-col md:flex-row items-center gap-3">
             <AvifImg
               src={`${import.meta.env.BASE_URL}icon.png`}
-              alt="Menu QR"
+              alt="Menú QR"
               className="w-8 h-8 rounded-lg"
               loading="lazy"
             />
             <div className="text-center md:text-left">
-              <p className="text-text-primary text-sm font-semibold">Menu QR</p>
+              <p className="text-text-primary text-sm font-semibold">Menú QR</p>
               <p className="text-text-secondary text-xs">
                 © {year} — Simple por diseño
               </p>

@@ -77,8 +77,8 @@ const COMPARISONS: ComparisonItem[] = [
 export function Comparison() {
   return (
     <section className="py-24 px-4">
-      <div className="max-w-6xl mx-auto reveal-section">
-        <div className="text-center mb-16">
+      <div className="max-w-6xl mx-auto" data-reveal="section">
+        <div className="text-center mb-16" data-reveal-intro>
           <h2 className="text-3xl sm:text-4xl font-bold text-text-primary">
             Papel, nube, o{' '}
             <span className="text-primary">tu propia PC</span>
@@ -109,7 +109,7 @@ export function Comparison() {
                   className="py-4 px-4 align-bottom text-primary-text"
                 >
                   <div className="flex flex-col gap-1">
-                    <span className="font-semibold">🖥️ Menu QR + Electron</span>
+                    <span className="font-semibold">🖥️ Menú QR + Electron</span>
                     <span className="inline-flex w-fit items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-primary/15 text-primary-text">
                       Recomendado
                     </span>
@@ -119,7 +119,7 @@ export function Comparison() {
             </thead>
             <tbody className="divide-y divide-border">
               {COMPARISONS.map((item) => (
-                <tr key={item.aspect} className="even:bg-white/[0.02]">
+                <tr key={item.aspect} className="even:bg-white/[0.02]" data-reveal-item="fade">
                   <td className="sticky left-0 z-10 bg-bg-surface py-4 px-4 align-top font-medium text-text-primary border-r border-border">
                     {item.aspect}
                   </td>
@@ -140,19 +140,19 @@ export function Comparison() {
         </div>
 
         <p className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-text-secondary">
-          <span className="inline-flex items-center gap-1.5">
+          <span className="inline-flex items-center gap-1.5" data-reveal-item="fade">
             <span className="w-1.5 h-1.5 rounded-full bg-primary" />
             Pago único, sin mensualidades
           </span>
-          <span className="inline-flex items-center gap-1.5">
+          <span className="inline-flex items-center gap-1.5" data-reveal-item="fade">
             <span className="w-1.5 h-1.5 rounded-full bg-primary" />
             100% offline
           </span>
-          <span className="inline-flex items-center gap-1.5">
+          <span className="inline-flex items-center gap-1.5" data-reveal-item="fade">
             <span className="w-1.5 h-1.5 rounded-full bg-primary" />
             POS con impresión térmica
           </span>
-          <span className="inline-flex items-center gap-1.5">
+          <span className="inline-flex items-center gap-1.5" data-reveal-item="fade">
             <span className="w-1.5 h-1.5 rounded-full bg-primary" />
             QR servido desde tu PC
           </span>

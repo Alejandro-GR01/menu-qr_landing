@@ -117,89 +117,96 @@ export function ContactPage() {
 
   return (
     <>
-      {/* Header */}
-      <section className="relative overflow-hidden pt-32 pb-8 px-4 text-center">
-        <AmbientGlow />
-        <div className="relative z-10 max-w-3xl mx-auto">
-          <h1 className="text-[clamp(1.75rem,5vw,3.5rem)] font-bold text-text-primary leading-tight animate-fade-in-up">
-            Solicitas tu <span className="text-primary">Menu QR</span>
-          </h1>
-          <p className="mt-4 text-base sm:text-lg text-text-secondary animate-fade-in-up animate-delay-100">
-            Me escribes y coordinamos la entrega del instalador para tu negocio.
-            Sin complicaciones, sin costos recurrentes.
-          </p>
-          <div className="mt-8 animate-fade-in-up animate-delay-200">
-            <ContactButton large />
-          </div>
-        </div>
-      </section>
+      <div className="relative overflow-x-clip">
+        <AmbientGlow align="top" />
 
-      {/* Pasos de entrega */}
-      <section className="py-20 px-4">
-        <div className="max-w-4xl mx-auto reveal-section">
-          <h2 className="text-2xl sm:text-3xl font-bold text-text-primary text-center mb-12">
-            ¿Cómo funciona el{' '}
-            <span className="text-primary">proceso</span>?
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {STEPS.map((step, i) => (
-              <div
-                key={step.title}
-                className="relative bg-bg-surface border border-border rounded-2xl p-6 text-center"
-              >
-                <div className="w-12 h-12 mx-auto mb-4 rounded-xl bg-primary/10 border border-primary/30 flex items-center justify-center">
-                  <step.icon className="w-6 h-6 text-primary-text" />
-                </div>
-                <p className="text-primary-text text-xs font-semibold tracking-wider uppercase mb-2">
-                  Paso {i + 1}
-                </p>
-                <h3 className="text-text-primary font-semibold mb-2">
-                  {step.title}
-                </h3>
-                <p className="text-text-secondary text-sm leading-relaxed">
-                  {step.description}
-                </p>
-              </div>
-            ))}
+        {/* Header */}
+        <section className="relative pt-32 pb-8 px-4 text-center">
+          <div className="relative z-10 max-w-3xl mx-auto" data-reveal="page-header">
+            <h1 className="text-[clamp(1.75rem,5vw,3.5rem)] font-bold text-text-primary leading-tight" data-reveal-item>
+              Solicitas tu <span className="text-primary">Menú QR</span>
+            </h1>
+            <p className="mt-4 text-base sm:text-lg text-text-secondary" data-reveal-item>
+              Me escribes y coordinamos la entrega del instalador para tu negocio.
+              Sin complicaciones, sin costos recurrentes.
+            </p>
+            <div className="mt-8" data-reveal-item>
+              <ContactButton large />
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+
+        {/* Pasos de entrega */}
+        <section className="py-20 px-4">
+          <div className="max-w-4xl mx-auto" data-reveal="section">
+            <h2 className="text-2xl sm:text-3xl font-bold text-text-primary text-center mb-12" data-reveal-intro>
+              ¿Cómo funciona el{' '}
+              <span className="text-primary">proceso</span>?
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {STEPS.map((step) => (
+                <div
+                  key={step.title}
+                  className="relative bg-bg-surface border border-border rounded-2xl p-6 text-center"
+                  data-reveal-item
+                >
+                  <div className="w-12 h-12 mx-auto mb-4 rounded-xl bg-primary/10 border border-primary/30 flex items-center justify-center">
+                    <step.icon className="w-6 h-6 text-primary-text" />
+                  </div>
+                  <h3 className="text-text-primary font-semibold mb-2">
+                    {step.title}
+                  </h3>
+                  <p className="text-text-secondary text-sm leading-relaxed">
+                    {step.description}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      </div>
 
       {/* Admin desde cualquier dispositivo + CTA */}
       <DownloadSection />
 
       {/* FAQ */}
       <section id="faq" className="py-24 px-4 border-t border-border">
-        <div className="reveal-section">
-        <div className="max-w-3xl mx-auto text-center mb-12">
-          <h2 className="text-3xl sm:text-4xl font-bold text-text-primary">
-            Preguntas <span className="text-primary">frecuentes</span>
-          </h2>
-          <p className="mt-4 text-text-secondary text-lg">
-            Todo lo que necesitas saber sobre Menu QR, en un solo lugar.
-          </p>
-        </div>
-        <FAQ items={FAQ_ITEMS} />
+        <div data-reveal="section">
+          <div className="max-w-3xl mx-auto text-center mb-12" data-reveal-intro>
+            <h2 className="text-3xl sm:text-4xl font-bold text-text-primary">
+              Preguntas <span className="text-primary">frecuentes</span>
+            </h2>
+            <p className="mt-4 text-text-secondary text-lg">
+              Todo lo que necesitas saber sobre Menú QR, en un solo lugar.
+            </p>
+          </div>
+          <FAQ items={FAQ_ITEMS} />
         </div>
       </section>
 
       {/* CTA final */}
       <section className="py-20 px-4 text-center border-t border-border">
-        <div className="max-w-2xl mx-auto reveal-section">
-          <h2 className="text-2xl sm:text-3xl font-bold text-text-primary mb-4">
-            ¿Listo para digitalizar tu menú?
-          </h2>
-          <p className="text-text-secondary text-lg mb-8">
-            Un pago, sin mensualidades, sin internet. Escribes y te envío todo.
-          </p>
-          <ContactButton large />
+        <div className="max-w-2xl mx-auto" data-reveal="section">
+          <div data-reveal-intro>
+            <h2 className="text-2xl sm:text-3xl font-bold text-text-primary mb-4">
+              ¿Listo para digitalizar tu menú?
+            </h2>
+            <p className="text-text-secondary text-lg mb-8">
+              Un pago, sin mensualidades, sin internet. Escribes y te envío todo.
+            </p>
+          </div>
+          <div data-reveal-item>
+            <ContactButton large />
+          </div>
         </div>
       </section>
 
       {/* Formulario de solicitud — al fondo de la página */}
       <section className="py-20 px-4 border-t border-border">
-        <div className="reveal-section">
-          <ContactForm />
+        <div data-reveal="section">
+          <div data-reveal-item>
+            <ContactForm />
+          </div>
         </div>
       </section>
     </>
