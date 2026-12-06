@@ -31,14 +31,14 @@ export function FeaturesPage() {
 
       {/* Áreas funcionales + Showcase */}
       <section className="py-12 px-4">
-        <div className="max-w-6xl mx-auto">
+        <div className="max-w-6xl mx-auto reveal-section">
           <ViewsShowcase views={VIEWS} />
         </div>
       </section>
 
       {/* CTA -> form en /contacto */}
       <section className="pb-24 px-4 text-center">
-        <div className="max-w-2xl mx-auto">
+        <div className="max-w-2xl mx-auto reveal-section">
           <p className="text-text-secondary text-sm sm:text-base mb-6">
             ¿Quieres ver la app en acción? Puedes contactar al desarrollador para una demo.
           </p>

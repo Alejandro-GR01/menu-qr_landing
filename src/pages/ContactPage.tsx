@@ -136,7 +136,7 @@ export function ContactPage() {
 
       {/* Pasos de entrega */}
       <section className="py-20 px-4">
-        <div className="max-w-4xl mx-auto">
+        <div className="max-w-4xl mx-auto reveal-section">
           <h2 className="text-2xl sm:text-3xl font-bold text-text-primary text-center mb-12">
             ¿Cómo funciona el{' '}
             <span className="text-primary">proceso</span>?
@@ -145,8 +145,7 @@ export function ContactPage() {
             {STEPS.map((step, i) => (
               <div
                 key={step.title}
-                className="relative bg-bg-surface border border-border rounded-2xl p-6 text-center animate-fade-in-up"
-                style={{ animationDelay: `${i * 100}ms` }}
+                className="relative bg-bg-surface border border-border rounded-2xl p-6 text-center"
               >
                 <div className="w-12 h-12 mx-auto mb-4 rounded-xl bg-primary/10 border border-primary/30 flex items-center justify-center">
                   <step.icon className="w-6 h-6 text-primary-text" />
@@ -171,6 +170,7 @@ export function ContactPage() {
 
       {/* FAQ */}
       <section id="faq" className="py-24 px-4 border-t border-border">
+        <div className="reveal-section">
         <div className="max-w-3xl mx-auto text-center mb-12">
           <h2 className="text-3xl sm:text-4xl font-bold text-text-primary">
             Preguntas <span className="text-primary">frecuentes</span>
@@ -180,11 +180,12 @@ export function ContactPage() {
           </p>
         </div>
         <FAQ items={FAQ_ITEMS} />
+        </div>
       </section>
 
       {/* CTA final */}
       <section className="py-20 px-4 text-center border-t border-border">
-        <div className="max-w-2xl mx-auto">
+        <div className="max-w-2xl mx-auto reveal-section">
           <h2 className="text-2xl sm:text-3xl font-bold text-text-primary mb-4">
             ¿Listo para digitalizar tu menú?
           </h2>
@@ -197,7 +198,9 @@ export function ContactPage() {
 
       {/* Formulario de solicitud — al fondo de la página */}
       <section className="py-20 px-4 border-t border-border">
-        <ContactForm />
+        <div className="reveal-section">
+          <ContactForm />
+        </div>
       </section>
     </>
   )

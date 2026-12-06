@@ -474,13 +474,13 @@ function ConnectionLegend({ x, y }: { x: number; y: number }) {
 export function Infrastructure() {
   return (
     <section className="py-24 px-4" id="infraestructura">
-      <div className="max-w-6xl mx-auto">
+      <div className="max-w-6xl mx-auto reveal-section">
         {/* Header */}
         <div className="text-center mb-16">
-          <h2 className="text-3xl sm:text-4xl font-bold text-text-primary animate-fade-in-up">
+          <h2 className="text-3xl sm:text-4xl font-bold text-text-primary">
             Así funciona en <span className="text-primary">tu local</span>
           </h2>
-          <p className="mt-4 text-text-secondary text-lg max-w-2xl mx-auto animate-fade-in-up animate-delay-100">
+          <p className="mt-4 text-text-secondary text-lg max-w-2xl mx-auto">
             Todo vive dentro de tu red local. Sin internet, sin servidores
             externos, sin mensualidades. Tu PC manda, tus clientes escanean, tus
             vendedores cobran.
@@ -488,7 +488,7 @@ export function Infrastructure() {
         </div>
 
         {/* SVG Diagram */}
-        <div className="animate-fade-in-up animate-delay-200">
+        <div>
           <div className="rounded-2xl border border-border bg-bg-surface p-4 sm:p-6 lg:p-8 overflow-hidden">
             <svg
               viewBox="0 0 720 480"
@@ -685,13 +685,12 @@ export function Infrastructure() {
 
         {/* Info Cards Grid */}
         <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {CARDS.map((card, i) => {
+          {CARDS.map((card) => {
             const Icon = card.icon;
             return (
               <div
                 key={card.title}
-                className="group p-5 rounded-2xl border border-border bg-bg-surface hover:border-primary/30 transition-all duration-200 animate-fade-in-up"
-                style={{ animationDelay: `${(i + 2) * 100}ms` }}
+                className="group p-5 rounded-2xl border border-border bg-bg-surface hover:border-primary/30 transition-all duration-200"
               >
                 <div className="p-2.5 rounded-xl bg-primary/10 text-primary-text w-fit mb-4 group-hover:bg-primary/15 transition-colors">
                   <Icon className="w-5 h-5" />

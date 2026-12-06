@@ -47,7 +47,7 @@ const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
 export function Features() {
   return (
     <section id="features" className="py-24 px-4">
-      <div className="max-w-6xl mx-auto">
+      <div className="max-w-6xl mx-auto reveal-section">
         {/* Section header */}
         <div className="text-center mb-16">
           <h2 className="text-3xl sm:text-4xl font-bold text-text-primary">

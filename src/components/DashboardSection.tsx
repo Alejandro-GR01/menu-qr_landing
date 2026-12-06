@@ -29,7 +29,7 @@ const KPIS = [
 export function DashboardSection() {
   return (
     <section className="py-24 px-4">
-      <div className="max-w-6xl mx-auto">
+      <div className="max-w-6xl mx-auto reveal-section">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           <div>
             <span className="inline-flex items-center rounded-full bg-primary/10 text-primary-text border border-primary/20 px-3 py-1 text-xs font-medium">

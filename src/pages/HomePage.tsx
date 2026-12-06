@@ -18,7 +18,7 @@ export function HomePage() {
 
       {/* CTA de cierre -> form en /contacto */}
       <section className="py-24 px-4">
-        <div className="text-center max-w-2xl mx-auto">
+        <div className="text-center max-w-2xl mx-auto reveal-section">
           <h2 className="text-3xl sm:text-4xl font-bold text-text-primary">
             ¿Listo para <span className="text-primary">digitalizar tu menú</span>?
           </h2>

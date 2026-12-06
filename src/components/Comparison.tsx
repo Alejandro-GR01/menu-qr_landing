@@ -77,7 +77,7 @@ const COMPARISONS: ComparisonItem[] = [
 export function Comparison() {
   return (
     <section className="py-24 px-4">
-      <div className="max-w-6xl mx-auto">
+      <div className="max-w-6xl mx-auto reveal-section">
         <div className="text-center mb-16">
           <h2 className="text-3xl sm:text-4xl font-bold text-text-primary">
             Papel, nube, o{' '}
