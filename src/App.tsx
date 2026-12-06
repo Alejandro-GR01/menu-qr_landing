@@ -14,8 +14,14 @@ function SiteLayout({ ready }: { ready: boolean }) {
   useGsapReveal(ready)
   return (
     <>
+      <a
+        href="#contenido"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-lg focus:bg-bg-surface focus:px-4 focus:py-2 focus:text-text-primary focus:ring-2 focus:ring-primary"
+      >
+        Saltar al contenido
+      </a>
       <Navbar />
-      <main>
+      <main id="contenido" tabIndex={-1}>
         <Outlet />
       </main>
       <Footer />

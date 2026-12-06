@@ -22,27 +22,27 @@ Landing page promocional de **Menú QR** — una app de escritorio que convierte
 
 La landing es **multi-página** con React Router (BrowserRouter + fallback `404.html` para GitHub Pages):
 
-| Ruta | Página | Contenido |
-|------|--------|-----------|
-| `/` | Home | Hero (mockups desktop/mobile + fondo ambiental), features, cómo funciona, comparación papel/nube/local, dashboard admin, tech stack, CTA |
+| Ruta               | Página           | Contenido                                                                                                                                                         |
+| ------------------ | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/`                | Home             | Hero (mockups desktop/mobile + fondo ambiental), features, cómo funciona, comparación papel/nube/local, dashboard admin, tech stack, CTA                          |
 | `/funcionalidades` | Feature showcase | Header + primeros pasos + infraestructura red local + galería de las **18 vistas reales de la app** en mockups SVG (LaptopFrame + MobileFrame) con tabs y filtros |
-| `/contacto` | Contacto | Header + pasos de entrega + formulario (correo o teléfono) + FAQ + contacto directo por email (el `.exe` de Windows se entrega tras el contacto) |
-| `*` | 404 | Página aislada full-viewport con CTA único |
+| `/contacto`        | Contacto         | Header + pasos de entrega + formulario (correo o teléfono) + FAQ + contacto directo por email (el `.exe` de Windows se entrega tras el contacto)                  |
+| `*`                | 404              | Página aislada full-viewport con CTA único                                                                                                                        |
 
 > Todos los headers comparten el **fondo ambiental** del hero (glow naranja + dorado + grilla) vía el componente `AmbientGlow`.
 
 ## Stack
 
-| Capa | Tecnología |
-|------|-----------|
-| Framework | React 19 + TypeScript 6 |
-| Build | Vite 8 |
-| Estilos | Tailwind CSS v4 |
-| Icons | Lucide React |
-| Tipografía | Geist Variable |
-| Routing | React Router (BrowserRouter + basename) |
-| Imágenes | AVIF con fallback nativo a PNG (SVG `<image>` `xMinYMin slice`) |
-| Deploy | `pnpm deploy` → branch `gh-pages` (paquete npm `gh-pages`) |
+| Capa       | Tecnología                                                      |
+| ---------- | --------------------------------------------------------------- |
+| Framework  | React 19 + TypeScript 6                                         |
+| Build      | Vite 8                                                          |
+| Estilos    | Tailwind CSS v4                                                 |
+| Icons      | Lucide React                                                    |
+| Tipografía | Geist Variable                                                  |
+| Routing    | React Router (BrowserRouter + basename)                         |
+| Imágenes   | AVIF con fallback nativo a PNG (SVG `<image>` `xMinYMin slice`) |
+| Deploy     | `pnpm deploy` → branch `gh-pages` (paquete npm `gh-pages`)      |
 
 ## Desarrollo
 
@@ -92,26 +92,26 @@ No hay workflow automático: el deploy corre localmente y publica la branch `gh-
 
 Las **18 vistas** de Menú QR (desktop + mobile) están en `public/views/` como pares **PNG + AVIF**, capturadas con Playwright desde la app en desarrollo:
 
-| Vista | Desktop | Mobile |
-|-------|---------|--------|
-| Login | `login-desktop` | `login-mobile` |
-| Dashboard | `admin-dashboard-desktop` | `admin-dashboard-mobile` |
-| Turnos | `admin-shifts-desktop` | `admin-shifts-mobile` |
-| Configuración + Promos | `admin-config-desktop` | `admin-config-mobile` |
-| Categorías | `admin-categories-desktop` | `admin-categories-mobile` |
-| Productos + Drag & Drop | `admin-products-desktop` | `admin-products-mobile` |
-| QR Menú | `admin-qr-desktop` | `admin-qr-mobile` |
-| QR WiFi | `admin-qr-wifi-desktop` | `admin-qr-wifi-mobile` |
-| Vista previa menú | `admin-menu-preview-desktop` | `admin-menu-preview-mobile` |
-| Backup/Restore | `admin-db-desktop` | `admin-db-mobile` |
-| Tickets | `admin-tickets-desktop` | `admin-tickets-mobile` |
-| Sellers | `admin-sellers-desktop` | `admin-sellers-mobile` |
-| Impresora | `admin-printer-desktop` | `admin-printer-mobile` |
-| Menú público | `menu-public-desktop` | `menu-public-mobile` |
-| Promoción flotante | `menu-promotion-desktop` | `menu-promotion-mobile` |
-| POS seller | `seller-pos-desktop` | `seller-pos-mobile` |
-| Cuentas del POS | `seller-cuentas-desktop` | `seller-cuentas-mobile` |
-| Tickets seller | `seller-tickets-desktop` | `seller-tickets-mobile` |
+| Vista                   | Desktop                      | Mobile                      |
+| ----------------------- | ---------------------------- | --------------------------- |
+| Login                   | `login-desktop`              | `login-mobile`              |
+| Dashboard               | `admin-dashboard-desktop`    | `admin-dashboard-mobile`    |
+| Turnos                  | `admin-shifts-desktop`       | `admin-shifts-mobile`       |
+| Configuración + Promos  | `admin-config-desktop`       | `admin-config-mobile`       |
+| Categorías              | `admin-categories-desktop`   | `admin-categories-mobile`   |
+| Productos + Drag & Drop | `admin-products-desktop`     | `admin-products-mobile`     |
+| QR Menú                 | `admin-qr-desktop`           | `admin-qr-mobile`           |
+| QR WiFi                 | `admin-qr-wifi-desktop`      | `admin-qr-wifi-mobile`      |
+| Vista previa menú       | `admin-menu-preview-desktop` | `admin-menu-preview-mobile` |
+| Backup/Restore          | `admin-db-desktop`           | `admin-db-mobile`           |
+| Tickets                 | `admin-tickets-desktop`      | `admin-tickets-mobile`      |
+| Sellers                 | `admin-sellers-desktop`      | `admin-sellers-mobile`      |
+| Impresora               | `admin-printer-desktop`      | `admin-printer-mobile`      |
+| Menú público            | `menu-public-desktop`        | `menu-public-mobile`        |
+| Promoción flotante      | `menu-promotion-desktop`     | `menu-promotion-mobile`     |
+| POS seller              | `seller-pos-desktop`         | `seller-pos-mobile`         |
+| Cuentas del POS         | `seller-cuentas-desktop`     | `seller-cuentas-mobile`     |
+| Tickets seller          | `seller-tickets-desktop`     | `seller-tickets-mobile`     |
 
 Para regenerarlas: ver `docs/issues/issue1.md` (flujo Playwright + conversión AVIF con `scripts/convert-avif.mjs`).
 
@@ -120,3 +120,8 @@ Para regenerarlas: ver `docs/issues/issue1.md` (flujo Playwright + conversión A
 La app de escritorio promocionada vive en un repo privado. Para solicitar acceso:
 
 ➡️ **Contacto:** [alejandrogr01dev@gmail.com](mailto:alejandrogr01dev@gmail.com?subject=Solicitud%20Menu%20QR)
+
+## Creador
+
+- GitHub: [Alejandro-GR01](https://github.com/Alejandro-GR01)
+- LinkedIn: [alejandro-gr01](https://www.linkedin.com/in/alejandro-gr01)
