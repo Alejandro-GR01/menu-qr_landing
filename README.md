@@ -59,8 +59,8 @@ El formulario usa [EmailJS](https://www.emailjs.com/) para enviar solicitudes si
 
 1. Crea una cuenta en EmailJS y configura un **servicio** y una **plantilla**.
 2. En la plantilla define el correo de destino `alejandrogr01dev@gmail.com` y estas variables:
-   - `{{name}}`, `{{contact}}`, `{{contact_type}}`, `{{email}}`, `{{phone}}`, `{{business}}`, `{{city}}`, `{{type}}`, `{{message}}`, `{{time}}`
-   - `{{contact}}` trae el dato elegido (correo o teléfono) y `{{contact_type}}` indica cuál es.
+   - `{{name}}`, `{{contact}}`, `{{contact_type}}`, `{{contact_href}}`, `{{email}}`, `{{phone}}`, `{{business}}`, `{{city}}`, `{{type}}`, `{{message}}`, `{{time}}`
+   - `{{contact}}` trae el dato elegido (correo o teléfono), `{{contact_type}}` indica cuál es y `{{contact_href}}` trae el link (`mailto:` o `tel:`).
    - Si usas **Reply-To** en EmailJS, configúralo con `{{email}}` (solo aplica cuando el contacto es correo).
 3. Copia el archivo de ejemplo y completa tus claves:
 

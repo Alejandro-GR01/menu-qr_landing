@@ -173,6 +173,11 @@ export function ContactForm() {
     const negocioValue = normalize(negocio);
     const ciudadValue = normalize(ciudad);
     const mensajeValue = mensaje.trim();
+    const contactLabel = contactMethod === "email" ? "Correo" : "Teléfono";
+    const contactHref =
+      contactMethod === "email"
+        ? `mailto:${contactValue}`
+        : `tel:${contactValue.replace(/[^+\d]/g, "")}`;
 
     setStatus("sending");
 
@@ -183,7 +188,8 @@ export function ContactForm() {
         {
           name: nombreValue,
           contact: contactValue,
-          contact_type: contactMethod === "email" ? "Correo" : "Teléfono",
+          contact_type: contactLabel,
+          contact_href: contactHref,
           email: contactMethod === "email" ? contactValue : "",
           phone: contactMethod === "phone" ? contactValue : "",
           business: negocioValue,
