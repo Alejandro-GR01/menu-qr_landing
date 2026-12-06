@@ -26,7 +26,7 @@ La landing es **multi-página** con React Router (BrowserRouter + fallback `404.
 |------|--------|-----------|
 | `/` | Home | Hero (mockups desktop/mobile + fondo ambiental), features, cómo funciona, comparación papel/nube/local, dashboard admin, tech stack, CTA |
 | `/funcionalidades` | Feature showcase | Header + primeros pasos + infraestructura red local + galería de las **18 vistas reales de la app** en mockups SVG (LaptopFrame + MobileFrame) con tabs y filtros |
-| `/contacto` | Contacto | Header + pasos de entrega + formulario + FAQ + contacto directo por email (el `.exe` de Windows se entrega tras el contacto) |
+| `/contacto` | Contacto | Header + pasos de entrega + formulario (correo o teléfono) + FAQ + contacto directo por email (el `.exe` de Windows se entrega tras el contacto) |
 | `*` | 404 | Página aislada full-viewport con CTA único |
 
 > Todos los headers comparten el **fondo ambiental** del hero (glow naranja + dorado + grilla) vía el componente `AmbientGlow`.
@@ -59,7 +59,9 @@ El formulario usa [EmailJS](https://www.emailjs.com/) para enviar solicitudes si
 
 1. Crea una cuenta en EmailJS y configura un **servicio** y una **plantilla**.
 2. En la plantilla define el correo de destino `alejandrogr01dev@gmail.com` y estas variables:
-   - `{{name}}`, `{{email}}`, `{{business}}`, `{{city}}`, `{{type}}`, `{{message}}`, `{{time}}`
+   - `{{name}}`, `{{contact}}`, `{{contact_type}}`, `{{email}}`, `{{phone}}`, `{{business}}`, `{{city}}`, `{{type}}`, `{{message}}`, `{{time}}`
+   - `{{contact}}` trae el dato elegido (correo o teléfono) y `{{contact_type}}` indica cuál es.
+   - Si usas **Reply-To** en EmailJS, configúralo con `{{email}}` (solo aplica cuando el contacto es correo).
 3. Copia el archivo de ejemplo y completa tus claves:
 
 ```bash

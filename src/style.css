@@ -105,7 +105,6 @@
 :focus-visible {
   outline: 2px solid #c25e44;
   outline-offset: 2px;
-  border-radius: 4px;
 }
 
 /*
